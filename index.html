@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YALIBDI COMPUTER TRAINING CENTER SOKOTO</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+body{background:#f0f2ff;color:#222}
+header{background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);color:#fff;padding:18px 15px;text-align:center;position:sticky;top:0;z-index:99}
+header h1{font-size:22px;line-height:1.2}
+header p{font-size:13px;opacity:.9;margin-top:4px}
+header span{background:#ffcc00;color:#000;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:700}
+nav{display:flex;gap:8px;justify-content:center;padding:12px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);flex-wrap:wrap;position:sticky;top:86px;z-index:98}
+nav button{border:none;padding:10px 18px;border-radius:25px;cursor:pointer;font-weight:600;background:#eee}
+nav button.active{background:#302b63;color:#fff}
+.container{max-width:1100px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 5px 20px rgba(0,0,0,.06)}
+.hero{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:20px;padding:28px;text-align:center}
+.hero h2{font-size:28px}
+.hero p{margin:10px 0 18px;opacity:.95}
+.btn{display:inline-block;padding:12px 22px;border-radius:10px;border:none;cursor:pointer;font-weight:700;font-size:15px}
+.btn-green{background:#25D366;color:#fff}
+.btn-blue{background:#302b63;color:#fff}
+.btn-yellow{background:#ffcc00;color:#000}
+.btn-red{background:#e74c3c;color:#fff}
+.btn-outline{background:#fff;border:2px solid #302b63;color:#302b63}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:15px}
+.course{border:1px solid #eee;border-radius:15px;padding:16px;position:relative;overflow:hidden}
+.course h3{font-size:16px}
+.course p{font-size:13px;color:#666;margin:6px 0}
+.course b{color:#302b63;font-size:18px}
+.course span{position:absolute;top:0;right:0;background:#ffcc00;padding:5px 10px;font-size:11px;font-weight:700;border-radius:0 0 0 12px}
+label{font-size:13px;font-weight:600;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #ddd;border-radius:10px;font-size:14px;outline:none;background:#fafaff}
+input:focus,select:focus{border-color:#667eea}
+.hidden{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:15px}
+.stat{background:linear-gradient(135deg,#302b63,#667eea);color:#fff;padding:16px;border-radius:15px;text-align:center}
+.stat h3{font-size:26px}
+.stat p{font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;overflow-x:auto;display:block}
+th,td{padding:10px;border-bottom:1px solid #eee;text-align:left;white-space:nowrap}
+th{background:#302b63;color:#fff}
+.action button{padding:6px 10px;border:none;border-radius:7px;cursor:pointer;font-size:12px;margin:2px}
+.badge{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-pending{background:#fff3cd;color:#856404}
+.badge-active{background:#d4edda;color:#155724}
+.badge-done{background:#d1ecf1;color:#0c5460}
+.notice{background:#fff8e1;border-left:4px solid #ffcc00;padding:12px;border-radius:10px;font-size:13px;margin:12px 0}
+.success{background:#e8f5e9;border-left:4px solid #25D366;padding:12px;border-radius:10px;font-size:13px;margin:12px 0}
+.flex{display:flex;gap:10px;flex-wrap:wrap}
+.profile{background:linear-gradient(135deg,#0f0c29,#302b63);color:#fff;border-radius:18px;padding:20px;display:flex;gap:15px;align-items:center}
+.profile img{width:70px;height:70px;border-radius:50%;object-fit:cover;border:3px solid #ffcc00}
+footer{text-align:center;padding:20px;font-size:13px;color:#666}
+@media(max-width:600px){header h1{font-size:18px}.hero h2{font-size:22px}.stats{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎓 YALIBDI COMPUTER TRAINING CENTER</h1>
+<p>SOKOTO • Amir Yahaya Sokoto • Learn • Practice • Become Professional</p>
+<span>ADMISSION OPEN - 3 MONTHS DURATION</span>
+</header>
+
+<nav>
+<button onclick="showPage('home')" id="btn-home" class="active">🏠 Home / Courses</button>
+<button onclick="showPage('student')" id="btn-student">👨‍🎓 Student Portal</button>
+<button onclick="showPage('adminLogin')" id="btn-admin">🔐 Admin Only</button>
+<button onclick="showPage('activities')" id="btn-activities">📅 School Activities</button>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="page-home">
+<div class="hero card">
+<h2>Welcome to YALIBDI!</h2>
+<p>Best Computer Training Center in Sokoto. Morning, Afternoon & Evening Lectures. Certificate After Training.</p>
+<div class="flex" style="justify-content:center">
+<button class="btn btn-yellow" onclick="showPage('student')">Register Now →</button>
+<button class="btn btn-green" onclick="window.open('https://wa.me/2348106969602?text=Hello YALIBDI, I want to enquire about courses','_blank')">💬 Chat on WhatsApp</button>
+</div>
+</div>
+
+<div class="card"><h2>📚 Courses Offered & Prices</h2><p style="font-size:13px;color:#666">Click any course to auto-select it in registration form</p><br>
+<div class="grid" id="courseList"></div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>🕐 Lecture Times</h3><br><p>☀️ <b>Morning:</b> 8:00am - 11:00am</p><p>🌤️ <b>Afternoon:</b> 12:00pm - 3:00pm</p><p>🌙 <b>Evening:</b> 4:00pm - 7:00pm</p></div>
+<div class="card"><h3>📍 Contact Us</h3><br><p><b>Address:</b> Amir Yahaya, Sokoto</p><p><b>WhatsApp:</b> 08106969602</p><p><b>Duration:</b> All Courses = 3 Months</p><p><b>Certificate:</b> Yes, After Completion</p></div>
+<div class="card" style="background:#e8f5e9"><h3>🎁 Why Choose Us?</h3><br><p>✅ Practical 100%</p><p>✅ Friendly Teachers</p><p>✅ Flexible Time</p><p>✅ Affordable Fees</p></div>
+</div>
+</div>
+
+<!-- STUDENT -->
+<div id="page-student" class="hidden">
+<div class="card" id="studentAuth">
+<h2>👨‍🎓 Student Portal - Login / Sign Up</h2>
+<div class="notice">First time? Create account. Already have account? Login. Your account is saved on this phone only.</div>
+<div class="grid">
+<div>
+<label>Full Name</label><input id="suName" placeholder="e.g Musa Abdullahi">
+<label>Phone / WhatsApp Number</label><input id="suPhone" placeholder="0803...">
+<label>Create Password</label><input type="password" id="suPass" placeholder="Create password">
+<button class="btn btn-blue" style="width:100%;margin-top:12px" onclick="studentSignup()">Create My Account</button>
+</div>
+<div style="border-left:2px dashed #ddd;padding-left:15px">
+<label>Phone Number</label><input id="liPhone" placeholder="Your phone used for signup">
+<label>Password</label><input type="password" id="liPass" placeholder="Your password">
+<button class="btn btn-green" style="width:100%;margin-top:12px" onclick="studentLogin()">Login To My Portal</button>
+</div>
+</div>
+</div>
+
+<div class="card hidden" id="studentDashboard">
+<div class="profile">
+<img id="stuImgPreview" src="https://via.placeholder.com/70/FFCC00/000?text=Y">
+<div><h3 id="stuWelcome">Welcome</h3><p id="stuPhoneShow"></p><p id="stuIdShow" style="font-size:12px;opacity:.8"></p></div>
+<button class="btn btn-red" style="margin-left:auto" onclick="studentLogout()">Logout</button>
+</div><br>
+
+<div class="stats">
+<div class="stat"><h3 id="myCourseCount">0</h3><p>My Courses</p></div>
+<div class="stat"><h3>3 Months</h3><p>Duration</p></div>
+<div class="stat"><h3 id="myStatus">Pending</h3><p>Status</p></div>
+</div>
+
+<h3>📝 Step 1: Fill Registration Form & Send via WhatsApp</h3>
+<label>Full Name</label><input id="regName">
+<label>Phone / WhatsApp</label><input id="regPhone">
+<label>Address / Area in Sokoto</label><input id="regAddress" placeholder="e.g Runjin Sambo">
+<label>Select Course</label><select id="regCourse"></select>
+<label>Lecture Time</label><select id="regLecture"><option>Morning</option><option>Afternoon</option><option>Evening</option></select>
+<label>Payment: How much are you paying now?</label><select id="regPayment"><option>Full Payment</option><option>Half / Deposit</option><option>Will Pay Later</option></select>
+<label>Message to Admin (Optional)</label><textarea id="regMsg" rows="2" placeholder="I want to start next week..."></textarea>
+<button class="btn btn-green" style="width:100%" onclick="submitToWhatsApp()">📤 STEP 1: SEND INFORMATION TO ADMIN ON WHATSAPP</button>
+<div class="notice">⚠️ After clicking, WhatsApp will open. You MUST press <b>SEND ➤</b> in WhatsApp. If you don't press SEND, Admin will not receive it.</div>
+
+<div id="step2" class="hidden" style="border:2px dashed #25D366;padding:15px;border-radius:15px;margin-top:15px">
+<h3>📸 Step 2: Now Select Your Image & Send Again</h3>
+<p style="font-size:13px">Good! Information sent. Now select your Passport Photo / Payment Receipt / ID Card.</p>
+<label>Select Image</label><input type="file" id="regImage" accept="image/*" onchange="previewImage(event)">
+<img id="previewImg" style="width:120px;height:120px;object-fit:cover;border-radius:12px;display:none;margin:10px 0">
+<button class="btn btn-blue" style="width:100%" onclick="submitImageWhatsApp()">📸 STEP 2: SEND IMAGE TO ADMIN ON WHATSAPP</button>
+<div class="notice">When WhatsApp opens, click <b>Attach 📎 → Gallery</b> and select the SAME image again, then press SEND. WhatsApp does not allow website to send image automatically, so you send it as 2nd message.</div>
+<div class="success hidden" id="doneMsg">✅ Done! Admin will reply you soon on WhatsApp. Keep checking your WhatsApp.</div>
+</div>
+</div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div id="page-adminLogin" class="hidden">
+<div class="card" style="max-width:450px;margin:auto;text-align:center">
+<h2>🔐 Admin Login Only</h2><p style="font-size:13px;color:#666">Students cannot enter here. Admin password required.</p><br>
+<label style="text-align:left">Admin Password</label><input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button class="btn btn-blue" style="width:100%;margin-top:12px" onclick="adminLogin()">Enter Admin Dashboard</button>
+<p style="font-size:12px;margin-top:10px;color:#999">Only Admin Can Access This Page</p>
+</div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div id="page-admin" class="hidden">
+<div class="card">
+<h2>👨‍💼 Admin Dashboard - YALIBDI</h2>
+<div class="flex" style="justify-content:space-between;align-items:center">
+<p>Welcome Admin! Manage all students here.</p><button class="btn btn-red" onclick="adminLogout()">Logout Admin</button>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><h3 id="totalStudents">0</h3><p>Total Students</p></div>
+<div class="stat"><h3 id="totalCourses">10</h3><p>Courses</p></div>
+<div class="stat"><h3 id="totalMorning">0</h3><p>Morning Students</p></div>
+</div>
+
+<div class="card">
+<h3>➕ Add Student Manually (From WhatsApp Message)</h3>
+<p style="font-size:12px;color:#666">When student sends WhatsApp, copy his info and paste here to save him.</p>
+<div class="grid">
+<div><label>Full Name</label><input id="aName"><label>Phone</label><input id="aPhone"><label>Course</label><select id="aCourse"></select></div>
+<div><label>Lecture</label><select id="aLecture"><option>Morning</option><option>Afternoon</option><option>Evening</option></select><label>Status</label><select id="aStatus"><option>Pending</option><option>Active</option><option>Completed</option></select><label>Fee Paid (₦)</label><input id="aFee" placeholder="e.g 10000"></div>
+</div>
+<button class="btn btn-green" onclick="addStudent()">+ Add Student</button>
+</div>
+
+<div class="card">
+<h3>🔍 Search Student</h3>
+<input id="searchStu" placeholder="Search by name, phone, course..." onkeyup="renderStudents()">
+<br><br>
+<div style="overflow-x:auto"><table><thead><tr><th>S/N</th><th>Name</th><th>Phone</th><th>Course</th><th>Lecture</th><th>Fee</th><th>Status</th><th>Action</th></tr></thead><tbody id="studentTable"></tbody></table></div>
+<p id="noStudent" style="text-align:center;padding:15px;color:#999">No student yet. Add from WhatsApp message above.</p>
+</div>
+</div>
+
+<!-- ACTIVITIES -->
+<div id="page-activities" class="hidden">
+<div class="card"><h2>📅 School Activities</h2><br>
+<div class="grid">
+<div class="card" style="background:#eef2ff"><h3>📖 Monday - Friday</h3><p>Normal Lectures: Morning / Afternoon / Evening</p><p>Practical Sessions & Assignments</p></div>
+<div class="card" style="background:#fff8e1"><h3>💻 Saturday</h3><p>Practical & Project Day</p><p>Revision & Test</p></div>
+<div class="card" style="background:#e8f5e9"><h3>🏆 Every Month</h3><p>Best Student Award</p><p>Project Presentation</p></div>
+<div class="card" style="background:#fce4ec"><h3>🎓 After 3 Months</h3><p>Final Project</p><p>Certificate Ceremony</p><p>Graduation</p></div>
+</div>
+<h3>Course Details</h3><br>
+<table><thead><tr><th>Course</th><th>Duration</th><th>Fee</th></tr></thead><tbody>
+<tr><td>Microsoft Office</td><td>3 Months</td><td>₦25,000</td></tr>
+<tr><td>Web Development</td><td>3 Months</td><td>₦30,000</td></tr>
+<tr><td>Graphics Design</td><td>3 Months</td><td>₦30,000</td></tr>
+<tr><td>Any Programming Language (Java, Python, C++)</td><td>3 Months</td><td>₦30,000</td></tr>
+<tr><td>Networking</td><td>3 Months</td><td>₦50,000</td></tr>
+<tr><td>Computer Engineering</td><td>3 Months</td><td>₦50,000</td></tr>
+<tr><td>CCTV Installation</td><td>3 Months</td><td>₦50,000</td></tr>
+<tr><td>Internet</td><td>3 Months</td><td>₦25,000</td></tr>
+</tbody></table>
+</div>
+</div>
+
+</div>
+<footer>© 2026 YALIBDI COMPUTER TRAINING CENTER SOKOTO • Amir Yahaya, Sokoto • WhatsApp: 08106969602</footer>
+
+<script>
+const ADMIN_PASS="mainasiha";
+const ADMIN_WHATSAPP="2348106969602";
+const courses=[
+{name:"Microsoft Office",price:25000,desc:"Word, Excel, PowerPoint, Typing"},
+{name:"Web Development",price:30000,desc:"HTML, CSS, JavaScript, Website"},
+{name:"Graphics Design",price:30000,desc:"Photoshop, CorelDraw, Canva"},
+{name:"Networking",price:50000,desc:"LAN, WiFi, Router Setup"},
+{name:"Computer Engineering",price:50000,desc:"Repair, Hardware, Maintenance"},
+{name:"Java",price:30000,desc:"Programming Language"},
+{name:"Python",price:30000,desc:"Programming Language"},
+{name:"C++",price:30000,desc:"Programming Language"},
+{name:"CCTV Installation",price:50000,desc:"Camera Installation & Setup"},
+{name:"Internet",price:25000,desc:"Browsing, Email, Social Media, Others"},
+];
+function showPage(p){
+['home','student','adminLogin','activities','admin'].forEach(id=>document.getElementById('page-'+id).classList.add('hidden'));
+document.getElementById('page-'+p).classList.remove('hidden');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(p==='home')document.getElementById('btn-home').classList.add('active');
+if(p==='student')document.getElementById('btn-student').classList.add('active');
+if(p==='adminLogin'||p==='admin')document.getElementById('btn-admin').classList.add('active');
+if(p==='activities')document.getElementById('btn-activities').classList.add('active');
+window.scrollTo(0,0);
+}
+function loadCourses(){
+let html="",opt="";
+courses.forEach(c=>{
+html+=`<div class="course" onclick="selectCourse('${c.name}')"><span>3 MONTHS</span><h3>${c.name}</h3><p>${c.desc}</p><b>₦${c.price.toLocaleString()}</b><br><button class="btn btn-blue" style="padding:7px 12px;margin-top:8px;font-size:12px">Register for this →</button></div>`;
+opt+=`<option value="${c.name} - ₦${c.price.toLocaleString()}">${c.name} - ₦${c.price.toLocaleString()}</option>`;
+});
+document.getElementById('courseList').innerHTML=html;
+document.getElementById('regCourse').innerHTML=opt;
+document.getElementById('aCourse').innerHTML=opt;
+}
+function selectCourse(name){
+showPage('student');
+setTimeout(()=>{document.getElementById('regCourse').value=courses.find(c=>c.name===name).name+" - ₦"+courses.find(c=>c.name===name).price.toLocaleString(); alert("You selected "+name+". Now Sign Up / Login and fill form.");},300);
+}
+// STUDENT AUTH - saved in phone only, no database
+function studentSignup(){
+let n=document.getElementById('suName').value.trim(),p=document.getElementById('suPhone').value.trim(),pw=document.getElementById('suPass').value;
+if(!n||!p||!pw) return alert("Please fill all fields");
+localStorage.setItem('yalibdi_user',JSON.stringify({name:n,phone:p,pass:pw}));
+alert("Account Created! Now Login.");
+document.getElementById('liPhone').value=p; document.getElementById('liPass').value=pw;
+}
+function studentLogin(){
+let p=document.getElementById('liPhone').value.trim(),pw=document.getElementById('liPass').value;
+let u=JSON.parse(localStorage.getItem('yalibdi_user')||'null');
+if(!u||u.phone!==p||u.pass!==pw) return alert("Wrong Phone or Password. Please Sign Up first.");
+document.getElementById('studentAuth').classList.add('hidden');
+document.getElementById('studentDashboard').classList.remove('hidden');
+document.getElementById('stuWelcome').innerText="Welcome, "+u.name;
+document.getElementById('stuPhoneShow').innerText="📞 "+u.phone;
+document.getElementById('stuIdShow').innerText="Student ID: YAL-"+p.slice(-4)+" | YALIBDI SOKOTO";
+document.getElementById('regName').value=u.name; document.getElementById('regPhone').value=u.phone;
+}
+function studentLogout(){document.getElementById('studentDashboard').classList.add('hidden');document.getElementById('studentAuth').classList.remove('hidden');}
+function previewImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{document.getElementById('previewImg').src=r.result;document.getElementById('previewImg').style.display='block';document.getElementById('stuImgPreview').src=r.result;};r.readAsDataURL(f);}
+function submitToWhatsApp(){
+let n=document.getElementById('regName').value,p=document.getElementById('regPhone').value,a=document.getElementById('regAddress').value,c=document.getElementById('regCourse').value,l=document.getElementById('regLecture').value,pay=document.getElementById('regPayment').value,m=document.getElementById('regMsg').value;
+if(!n||!p||!a) return alert("Please fill Name, Phone and Address");
+let msg=`*NEW STUDENT REGISTRATION - YALIBDI COMPUTER TRAINING CENTER SOKOTO*%0A%0A👤 *Full Name:* ${n}%0A📞 *Phone:* ${p}%0A📍 *Address:* ${a}%0A📚 *Course:* ${c}%0A🕐 *Lecture Time:* ${l}%0A💰 *Payment:* ${pay}%0A📝 *Message:* ${m}%0A⏱️ *Duration:* 3 Months%0A📍 *Center:* Amir Yahaya, Sokoto`;
+window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`,'_blank');
+document.getElementById('step2').classList.remove('hidden');
+alert("Step 1 Done! WhatsApp opened. Press SEND in WhatsApp, then come back here for Step 2 - Image.");
+}
+function submitImageWhatsApp(){
+if(!document.getElementById('regImage').files[0]) return alert("Please select image first");
+let n=document.getElementById('regName').value;
+let msg=`*STUDENT IMAGE - YALIBDI*%0A%0A👤 Name: ${n}%0A📸 I have attached my Passport Photo / Receipt below. Please check.`;
+window.open(`https://wa.me/${ADMIN_WHATSAPP}?text=${msg}`,'_blank');
+document.getElementById('doneMsg').classList.remove('hidden');
+alert("WhatsApp opened again. Now click Attach 📎 -> Gallery -> Select your image -> SEND. That's how image reaches Admin.");
+}
+// ADMIN
+function adminLogin(){
+if(document.getElementById('adminPass').value===ADMIN_PASS){showPage('admin');renderStudents();}else alert("Wrong Admin Password! Students cannot enter.");
+}
+function adminLogout(){showPage('adminLogin');}
+function getStudents(){return JSON.parse(localStorage.getItem('yalibdi_students')||'[]');}
+function saveStudents(s){localStorage.setItem('yalibdi_students',JSON.stringify(s));}
+function addStudent(){
+let n=document.getElementById('aName').value,p=document.getElementById('aPhone').value,c=document.getElementById('aCourse').value,l=document.getElementById('aLecture').value,st=document.getElementById('aStatus').value,f=document.getElementById('aFee').value;
+if(!n||!p) return alert("Enter Name and Phone");
+let s=getStudents(); s.push({name:n,phone:p,course:c,lecture:l,status:st,fee:f||'0'});
+saveStudents(s); renderStudents();
+document.getElementById('aName').value='';document.getElementById('aPhone').value='';document.getElementById('aFee').value='';
+alert("Student Added!");
+}
+function renderStudents(){
+let s=getStudents(); let q=(document.getElementById('searchStu').value||'').toLowerCase();
+let f=s.filter(x=>(x.name+x.phone+x.course).toLowerCase().includes(q));
+document.getElementById('totalStudents').innerText=s.length;
+document.getElementById('totalMorning').innerText=s.filter(x=>x.lecture==='Morning').length;
+document.getElementById('studentTable').innerHTML=f.map((x,i)=>`<tr><td>${i+1}</td><td>${x.name}</td><td>${x.phone}</td><td>${x.course}</td><td>${x.lecture}</td><td>₦${x.fee}</td><td><span class="badge ${x.status==='Active'?'badge-active':x.status==='Completed'?'badge-done':'badge-pending'}">${x.status}</span></td><td class="action"><button style="background:#ffcc00" onclick="editStudent(${s.indexOf(x)})">Edit</button><button style="background:#25D366;color:#fff" onclick="window.open('https://wa.me/234${x.phone.slice(-10)}?text=Hello ${x.name}, YALIBDI here','_blank')">WhatsApp</button><button style="background:#e74c3c;color:#fff" onclick="deleteStudent(${s.indexOf(x)})">Delete</button></td></tr>`).join('');
+document.getElementById('noStudent').style.display=f.length?'none':'block';
+}
+function deleteStudent(i){if(!confirm("Delete this student?"))return;let s=getStudents();s.splice(i,1);saveStudents(s);renderStudents();}
+function editStudent(i){let s=getStudents();let x=s[i];let nn=prompt("Edit Name",x.name);if(nn===null)return;let pp=prompt("Edit Phone",x.phone);let ff=prompt("Edit Fee Paid",x.fee);let st=prompt("Edit Status: Pending / Active / Completed",x.status);x.name=nn||x.name;x.phone=pp||x.phone;x.fee=ff||x.fee;x.status=st||x.status;saveStudents(s);renderStudents();}
+loadCourses(); renderStudents();
+</script>
+</body>
+</html>
